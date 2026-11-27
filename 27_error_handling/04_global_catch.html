@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body style="background: rgb(56, 0, 66)">
+  
+  <script>
+    window.onerror = function(message, url, line, col, error) {
+      alert(`${message} at ${line}: ${col} of ${url}`)
+    }
+
+    function readData() {
+      badFunc(); // error
+    }
+
+    readData();
+  </script>
+</body>
+</html>
