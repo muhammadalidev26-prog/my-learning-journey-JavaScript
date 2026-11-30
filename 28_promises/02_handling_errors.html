@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body style="background-color: darkolivegreen;">
+  
+  <script>
+    // in previous chapter we didn't consider errros, what if script loading fails
+
+    // improved version of loadScript() that tracks loading errors
+    function loadScript( src, callback ) {
+      let script = document.createElement('script');
+      script.src = src;
+
+      script.onload = () => callback(null, script);
+      script.onerror = () => callback(new Error(`Script load error for ${src}`));
+
+      document.head.append( script );
+    }
+    // Once again, the recipe that we used for loadScript is actually quite common. It’s called the “error-first callback” style.
+
+    loadScript("./02_example.js", function(error, script) {
+      if (error) {
+        console.log( 'error name:', error.name )
+      }
+      else {
+        console.log( "script loaded successfully..")
+        console.log( "script argument", script )
+      }
+    })
+  </script>
+</body>
+</html>

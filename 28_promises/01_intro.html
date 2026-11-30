@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body style="background-color: teal">
+  
+  <script>
+    function loadScript(src, callback) {
+      let script = document.createElement('script');
+      script.src = src;
+
+      // callback function
+      script.onload = () => callback(script)
+      document.head.append(script)
+    }
+    alert("Loading Script")
+    loadScript('./01_intro.js', () => {
+      changeBackground(); // works with callback function
+    }) // new script added
+    // That’s called a “callback-based” style of asynchronous programming. A function that does something asynchronously should provide a callback argument where we put the function to run after it’s complete.
+  </script>
+</body>
+</html>
