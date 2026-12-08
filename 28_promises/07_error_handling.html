@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body style="background-color: #282A36">
+    <script>
+      // In the code below the URL to fetch is wrong (no such site) and .catch handles the error:
+      fetch("https://no-such-serve.blahblah")
+        .then((response) => response.json())
+        .catch((error) => alert(error.name));
+      // catch doesn't have to be immediate
+
+      // Or, maybe everything is alright with the site but the response is not valid JSON
+      // the easiest way is to append .catch at the end of the chain:
+      fetch("user.json")
+        .then((response) => response.json())
+        .then((user) => fetch(`https://api.github.com/users/${user.name}`))
+        .then((response) => response.json())
+        .then(
+          (githubUser) =>
+            new Promise((resolve, reject) => {
+              let img = document.createElement("img");
+              img.src = githubUser.avatar_url;
+              img.className = "promise-avatar-example";
+              document.body.append(img);
+
+              // setTimeout(() => {
+              //   img.remove();
+              //   resolve(githubUser);
+              // }, 3000); // not removing the image
+            }),
+        )
+        .catch((error) => alert(error.message));
+        // if any problem happens in the promises above, the .catch would catch it
+
+        // The code of a promise executor and promise handlers has an “invisible try..catch” around it. If an exception happens, it gets caught and treated as a rejection.
+        
+    </script>
+  </body>
+</html>
